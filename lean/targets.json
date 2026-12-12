@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024154-890A-UnextendibilityOfBasesFromOrthogonalLatinSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, every family of $\\mu\\ge 0$ mutually orthogonal Latin squares of order $d$, and every normalized complex Hadamard matrix $H$ of order $d$, take the $\\mu+2$ pairwise mutually unbiased bases of $\\mathbb{C}^{d}\\otimes\\mathbb{C}^{d}$ from the construction below. Is every such family unextendible, meaning that there is no further orthonormal basis mutually unbiased to each of its bases? A negative answer requires an instance of the construction together with a further basis.",
+          "title": "Are the mutually unbiased bases from orthogonal Latin squares always unextendible?",
+          "value": "This question asks whether the Latin-square construction produces families maximal under adjoining another mutually unbiased basis. The exhibited extension shows how the inclusion of one family of squares into another yields a basis extension in the same tensor-square space."
+        },
+        "zh": {
+          "statement": "对于任意整数 $d\\ge 2$、任意由 $\\mu\\ge 0$ 张互相正交的 $d$ 阶拉丁方组成的族，以及任意 $d$ 阶归一化复 Hadamard 矩阵 $H$，用下述构造在 $\\mathbb{C}^{d}\\otimes\\mathbb{C}^{d}$ 中得到 $\\mu+2$ 组两两互无偏的基。这些基族是否总是不可扩张，即不存在一组与族中每组基都互无偏的额外标准正交基？给出否定答案时，应给出该构造的一个实例和一组可补入的基。",
+          "title": "正交拉丁方构造出的互无偏基族总是不可扩张的吗？",
+          "value": "这道题考查拉丁方构造出的基族是否还能加入一组互无偏基。附录中的扩张展示了如何把拉丁方族的包含关系转化为同一个张量平方空间中的基族扩张。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Problem Ten dot Nine on page seventy-eight. Theorem Six dot Eleven on page forty-five gives the construction, and the displayed example in Appendix A, subsection five, on page ninety-nine supplies a counterexample.",
+        "path": "README.md",
+        "prior_credit": "Daniel McNulty and Stefan Weigert pose the question. They credit P. Wocjan and T. Beth for the construction in square dimensions. In their appendix, McNulty and Weigert display two orthogonal Latin squares of order three. Applying the construction to the first square gives three bases, and adjoining the basis from the second square extends that same family.",
+        "revision": "ad3b7e261b299857ae72537d4b20537c626dbc6c",
+        "sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2"
+      },
+      "state": "preparing",
+      "target_digest": "c04f6c2e9b11614a477cc219d112d0fee6981253a4764b4e8ab8f37333686c6a"
+    }
+  }
 }
