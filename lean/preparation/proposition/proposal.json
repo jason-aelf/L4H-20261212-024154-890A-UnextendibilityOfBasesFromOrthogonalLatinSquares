@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, every family of $\\mu\\ge 0$ mutually orthogonal Latin squares of order $d$, and every normalized complex Hadamard matrix $H$ of order $d$, take the $\\mu+2$ pairwise mutually unbiased bases of $\\mathbb{C}^{d}\\otimes\\mathbb{C}^{d}$ from the construction below.",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ (d mu : ℕ), 2 ≤ d →\n    let Point := Fin d × Fin d\n    let BasisIndex := Fin 2 ⊕ Fin mu\n    let inner : (Point → ℂ) → (Point → ℂ) → ℂ := fun u v =>\n      Finset.univ.sum (fun p : Point => star (u p) * v p)\n    ∀ (squares : Fin mu → Point → Fin d) (hadamard : Fin d → Fin d → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Latin square is a map $L:I\\times I\\to I$ whose rows and columns are permutations. Two such squares are orthogonal if $(x,y)\\mapsto(L(x,y),L'(x,y))$ is a bijection of $I\\times I$.",
+      "id": "latin-squares",
+      "lean_fragment": "      (∀ (a : Fin mu) (x : Fin d),\n        Function.Bijective (fun y : Fin d => squares a (x, y))) →\n      (∀ (a : Fin mu) (y : Fin d),\n        Function.Bijective (fun x : Fin d => squares a (x, y))) →\n      (∀ (a b : Fin mu), a ≠ b →\n        Function.Bijective (fun p : Point => (squares a p, squares b p))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows of $H$ are orthonormal and $|H_{jk}|^2=1/d$ for every $j,k\\in I$.",
+      "id": "hadamard-normalization",
+      "lean_fragment": "      (∀ j k : Fin d, Complex.normSq (hadamard j k) = (1 : ℝ) / (d : ℝ)) →\n      (∀ j j₂ : Fin d,\n        Finset.univ.sum (fun k : Fin d => star (hadamard j k) * hadamard j₂ k) =\n          (if j = j₂ then (1 : ℂ) else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Adjoin the two arrays $A(x,y)=x$ and $B(x,y)=y$ to the given squares.",
+      "id": "augmentation",
+      "lean_fragment": "      let label : BasisIndex → Point → Fin d := fun a p =>\n        match a with\n        | Sum.inl side => if side = (0 : Fin 2) then p.1 else p.2\n        | Sum.inr square => squares square p\n      let position : BasisIndex → Point → Fin d := fun a p =>\n        match a with\n        | Sum.inl side => if side = (0 : Fin 2) then p.2 else p.1\n        | Sum.inr _ => p.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each augmented array $Q$ gives a basis whose vectors $v^Q_{s,j}$ are indexed by $s,j\\in I$. Their coordinates are\n$$\nv^Q_{s,j}(x,y)=\n\\begin{cases}\nH_{j,y} & \\text{if } Q=A \\text{ and } Q(x,y)=s,\\\\\nH_{j,x} & \\text{if } Q(x,y)=s \\text{ for any other array } Q,\\\\\n0 & \\text{if } Q(x,y)\\ne s.\n\\end{cases}\n$$",
+      "id": "basis-vectors",
+      "lean_fragment": "      let constructed : BasisIndex → Point → Point → ℂ := fun a s p =>\n        if label a p = s.1 then hadamard s.2 (position a p) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two orthonormal bases of this tensor-square space are mutually unbiased if $|\\langle u,v\\rangle|^2=1/d^2$ for every vector $u$ in the first basis and every vector $v$ in the second.",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "        (∀ (a : BasisIndex) (s t : Point),\n          Complex.normSq (inner (constructed a s) (extra t)) =\n            (1 : ℝ) / ((d : ℝ) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every such family unextendible, meaning that there is no further orthonormal basis mutually unbiased to each of its bases? A negative answer requires an instance of the construction together with a further basis.",
+      "id": "unextendibility",
+      "lean_fragment": "      ¬ ∃ extra : Point → Point → ℂ,\n        (∀ s t : Point,\n          inner (extra s) (extra t) = (if s = t then (1 : ℂ) else 0)) ∧\n        (∀ (a : BasisIndex) (s t : Point),\n          Complex.normSq (inner (constructed a s) (extra t)) =\n            (1 : ℝ) / ((d : ℝ) ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ad3b7e261b299857ae72537d4b20537c626dbc6c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement spells out the permutations, the normalized Hadamard matrix and its coefficient rule, and the test for a full additional orthonormal basis. The two order-three squares in the review yield a nine-dimensional instance where three constructed bases admit a fourth.",
+      "credit": "Daniel McNulty and Stefan Weigert pose the question and display the order-three squares in their review. They credit the square-dimensional Latin-square construction to P. Wocjan and T. Beth.",
+      "motivation": "The question asks whether the square-dimensional construction of mutually unbiased bases also makes every resulting family maximal under adjoining one more mutually unbiased basis.",
+      "statement": "For every integer $d\\ge 2$, every family of $\\mu\\ge 0$ mutually orthogonal Latin squares of order $d$, and every normalized complex Hadamard matrix $H$ of order $d$, take the $\\mu+2$ pairwise mutually unbiased bases of $\\mathbb{C}^{d}\\otimes\\mathbb{C}^{d}$ from the construction below. Is every such family unextendible, meaning that there is no further orthonormal basis mutually unbiased to each of its bases? A negative answer requires an instance of the construction together with a further basis.",
+      "title": "Are the mutually unbiased bases from orthogonal Latin squares always unextendible?"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确给出拉丁方的排列条件、归一化 Hadamard 矩阵的系数使用方法，以及补入一整组标准正交基的判据。综述所列的两张三阶拉丁方给出一个九维实例，其中三组构造基可以扩张为四组。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在综述中提出此问并给出三阶拉丁方实例。综述将平方维数中的拉丁方构造归功于 P. Wocjan 与 T. Beth。",
+      "motivation": "这道题考查在平方维数空间中，正交拉丁方构造得到的互无偏基族是否总已达到极大，即是否无法再加入一组互无偏基。",
+      "statement": "对于任意整数 $d\\ge 2$、任意由 $\\mu\\ge 0$ 张互相正交的 $d$ 阶拉丁方组成的族，以及任意 $d$ 阶归一化复 Hadamard 矩阵 $H$，用下述构造在 $\\mathbb{C}^{d}\\otimes\\mathbb{C}^{d}$ 中得到 $\\mu+2$ 组两两互无偏的基。这些基族是否总是不可扩张，即不存在一组与族中每组基都互无偏的额外标准正交基？给出否定答案时，应给出该构造的一个实例和一组可补入的基。",
+      "title": "正交拉丁方构造出的互无偏基族总是不可扩张的吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024154-890A-UnextendibilityOfBasesFromOrthogonalLatinSquares",
+  "review_scope": {
+    "boundary_cases": "The order starts at two. Zero squares still provide both coordinate-array bases, and one square requires the Latin conditions with no distinct-pair test. Extension always means one full basis.",
+    "correspondence": {
+      "conclusion": "The target expresses the affirmative answer by denying existence of a further orthonormal basis of the tensor-square space that is mutually unbiased to every constructed basis.",
+      "correspondence": "Coordinates on pairs of finite indices represent the tensor product. The augmented arrays label the supports, the chosen Hadamard rows give coefficients, and a unit Gram matrix checks the candidate basis.",
+      "definitions": "On page three mutual unbiasedness specifies the reciprocal ambient dimension as the squared overlap. On page forty-seven extendibility means that one more full mutually unbiased basis can be adjoined.",
+      "hypotheses": "The frozen target quantifies over each nontrivial order, each family size, each family of mutually orthogonal Latin squares and a single shared normalized complex Hadamard matrix.",
+      "reviewer": "site-review-vAo6oaETug8m64Yz_lkfOkz8FinVMy7RDRpxZonSPE8",
+      "scope": "The construction uses any given orthogonal family of the stated order. The source asks ordinary basis unextendibility, and the additional basis ranges over the entire ambient space.",
+      "source_statement": "McNulty and Weigert's Problem Ten dot Nine on page seventy-eight asks whether the mutually unbiased bases from the Latin-square construction of Theorem Six dot Eleven are unextendible."
+    },
+    "dependencies": "All target notions are stated by finite bijections, complex sums, Gram identities and squared moduli. The source correspondence uses the mutual unbiasedness definition, the ordinary extendibility definition, the construction and the augmented arrays.",
+    "domains": "Orders and family sizes are natural numbers, arrays are indexed by pairs of symbols, and vectors have one complex coordinate per point. The disjoint sum indexes both coordinate arrays and all input squares.",
+    "nonvacuity": "A normalized Fourier matrix is available at each allowed order. The appendix explicitly exhibits two orthogonal Latin squares of order three, so selecting one yields a genuine input to the universal claim.",
+    "preparer": "site-publication-ad3b7e261b299857ae72537d4b20537c626dbc6c",
+    "reviewer": "site-review-vAo6oaETug8m64Yz_lkfOkz8FinVMy7RDRpxZonSPE8",
+    "source_sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2",
+    "target_digest": "c04f6c2e9b11614a477cc219d112d0fee6981253a4764b4e8ab8f37333686c6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Problem Ten dot Nine on page seventy-eight. Theorem Six dot Eleven on page forty-five gives the construction, and the displayed example in Appendix A, subsection five, on page ninety-nine supplies a counterexample.",
+    "path": "README.md",
+    "prior_credit": "Daniel McNulty and Stefan Weigert pose the question. They credit P. Wocjan and T. Beth for the construction in square dimensions. In their appendix, McNulty and Weigert display two orthogonal Latin squares of order three. Applying the construction to the first square gives three bases, and adjoining the basis from the second square extends that same family.",
+    "revision": "ad3b7e261b299857ae72537d4b20537c626dbc6c",
+    "sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2"
+  },
+  "source_digest": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2",
+  "sources": {
+    "README.md": {
+      "sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d mu : ℕ), 2 ≤ d →\n    let Point := Fin d × Fin d\n    let BasisIndex := Fin 2 ⊕ Fin mu\n    let inner : (Point → ℂ) → (Point → ℂ) → ℂ := fun u v =>\n      Finset.univ.sum (fun p : Point => star (u p) * v p)\n    ∀ (squares : Fin mu → Point → Fin d) (hadamard : Fin d → Fin d → ℂ),\n      (∀ (a : Fin mu) (x : Fin d),\n        Function.Bijective (fun y : Fin d => squares a (x, y))) →\n      (∀ (a : Fin mu) (y : Fin d),\n        Function.Bijective (fun x : Fin d => squares a (x, y))) →\n      (∀ (a b : Fin mu), a ≠ b →\n        Function.Bijective (fun p : Point => (squares a p, squares b p))) →\n      (∀ j k : Fin d, Complex.normSq (hadamard j k) = (1 : ℝ) / (d : ℝ)) →\n      (∀ j j₂ : Fin d,\n        Finset.univ.sum (fun k : Fin d => star (hadamard j k) * hadamard j₂ k) =\n          (if j = j₂ then (1 : ℂ) else 0)) →\n      let label : BasisIndex → Point → Fin d := fun a p =>\n        match a with\n        | Sum.inl side => if side = (0 : Fin 2) then p.1 else p.2\n        | Sum.inr square => squares square p\n      let position : BasisIndex → Point → Fin d := fun a p =>\n        match a with\n        | Sum.inl side => if side = (0 : Fin 2) then p.2 else p.1\n        | Sum.inr _ => p.1\n      let constructed : BasisIndex → Point → Point → ℂ := fun a s p =>\n        if label a p = s.1 then hadamard s.2 (position a p) else 0\n      ¬ ∃ extra : Point → Point → ℂ,\n        (∀ s t : Point,\n          inner (extra s) (extra t) = (if s = t then (1 : ℂ) else 0)) ∧\n        (∀ (a : BasisIndex) (s t : Point),\n          Complex.normSq (inner (constructed a s) (extra t)) =\n            (1 : ℝ) / ((d : ℝ) ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "c04f6c2e9b11614a477cc219d112d0fee6981253a4764b4e8ab8f37333686c6a"
+  },
+  "target_id": "proposition"
+}

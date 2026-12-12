@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty family leaves the two coordinate arrays. The lower order bound excludes the one-dimensional degeneracy.",
+      "clause": "parameter-domain",
+      "conclusion": "The universal claim applies to every family constructed from such input and asks whether it admits a further mutually unbiased basis.",
+      "definitions": "The square order specifies both tensor factors, and the family size counts the input Latin squares before the two arrays are adjoined.",
+      "dependencies": "The two coordinate factors give the point type, and the disjoint sum indexes the two arrays followed by the squares.",
+      "hypotheses": "The order is at least two, and all validity conditions on the family and shared matrix are the implications checked in the following clauses.",
+      "nonvacuity": "Positive orders admit normalized Fourier matrices, and the displayed order-three squares supply a genuine positive-size input.",
+      "quantifiers": "The proposition quantifies over all natural orders and family sizes and then over every family and shared matrix of those sizes.",
+      "scope_and_credit": "McNulty and Weigert ask Problem Ten dot Nine using Theorem Six dot Eleven, whose construction they attribute to Wocjan and Beth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single square, only the two permutation requirements apply. With zero squares, the conditions on squares are vacuous.",
+      "clause": "latin-squares",
+      "conclusion": "The given squares are exactly a family of mutually orthogonal Latin squares, as required by the construction in the source.",
+      "definitions": "A Latin square has permutations along its rows and columns. Orthogonality means all ordered symbol pairs occur exactly once.",
+      "dependencies": "The point type supplies the input coordinates, and the finite symbol type supplies the domain and codomain of each permutation.",
+      "hypotheses": "The two Latin requirements and the paired-symbol bijection are assumptions on the input maps from product points to symbols.",
+      "nonvacuity": "The last two arrays in Appendix A, subsection five, provide a concrete pair satisfying the two permutation and pair conditions.",
+      "quantifiers": "The row and column conditions apply to each square and each fixed coordinate, and orthogonality applies to every distinct pair of square labels.",
+      "scope_and_credit": "The definitions come from the review's discrete geometry appendix, and the theorem uses these hypotheses for the credited construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is positive, so the normalization is defined. The diagonal row identity gives one and the off-diagonal identity gives zero.",
+      "clause": "hadamard-normalization",
+      "conclusion": "The normalized entries are exactly the coefficients assigned to a support in the construction. Each such row has unit norm.",
+      "definitions": "A normalized complex Hadamard matrix here has orthonormal rows and squared entry modulus the reciprocal of the order.",
+      "dependencies": "The Lean sum conjugates the first row. The source's unnormalized Hadamard coefficients carry a reciprocal square-root factor.",
+      "hypotheses": "The target assumes a square complex matrix, uniform squared entry moduli and each diagonal and off-diagonal Gram entry.",
+      "nonvacuity": "A normalized Fourier matrix supplies these assumptions at order three and at every allowed positive order.",
+      "quantifiers": "The entry condition holds for every row and column. The Gram identity holds for each ordered pair of rows of one shared matrix.",
+      "scope_and_credit": "Section Six, subsection nine, uses one common Hadamard matrix in the Latin-square construction credited to Wocjan and Beth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty Latin family the disjoint sum still contains both coordinate labels, and the two axes are distinct for order at least two.",
+      "clause": "augmentation",
+      "conclusion": "The resulting augmented index has the original family size plus two, with one basis for each augmented array.",
+      "definitions": "The first auxiliary array labels the first coordinate and the second labels the second, leaving the other coordinate free in each fiber.",
+      "dependencies": "The label and position functions use the two cases of the left summand and use the first coordinate for the right summand.",
+      "hypotheses": "The two arrays are added independently of the Latin-square assumptions. Row and column permutations apply to the given squares.",
+      "nonvacuity": "Each coordinate array has a nonempty fiber with one point for every possible free coordinate at every allowed order.",
+      "quantifiers": "The augmented basis index covers both coordinate arrays and all members of the given Latin-square family for every product point.",
+      "scope_and_credit": "Appendix A, subsection five, defines both auxiliary arrays. The review credits Wocjan and Beth for the associated construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points outside a symbol fiber have coefficient zero. On the first coordinate array the second coordinate supplies the matrix column.",
+      "clause": "basis-vectors",
+      "conclusion": "Each array supplies an orthonormal basis. Disjoint fibers give orthogonal supports, and a shared fiber uses orthonormal matrix rows.",
+      "definitions": "A vector lives on the fiber of its symbol. Its coefficient comes from the assigned Hadamard row at the free coordinate.",
+      "dependencies": "The coefficient rule uses the label and position functions, while the support and row properties follow from the earlier hypotheses.",
+      "hypotheses": "The two auxiliary arrays use their respective free coordinates. Each Latin-square fiber is indexed bijectively by the first coordinate.",
+      "nonvacuity": "Every symbol fiber has as many points as the order, and each Hadamard row provides a vector of unit norm on it.",
+      "quantifiers": "For every augmented array and every pair of a symbol and a Hadamard row, the coordinate rule applies to every product point.",
+      "scope_and_credit": "Equation Six dot Sixteen gives the indicator support, and Equation Six dot Fourteen supplies the Hadamard weighting used by the construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound makes this reciprocal positive. The condition includes the two coordinate bases even for zero Latin squares.",
+      "clause": "mutual-unbiasedness",
+      "conclusion": "The common squared overlap is the reciprocal of the complex dimension, which is the square of the order.",
+      "definitions": "The complex inner product conjugates its first entry and sums over product points. Mutual unbiasedness is tested by squared magnitude.",
+      "dependencies": "The normalization follows Definition One dot One. The finite product has square cardinality, giving the denominator used in Lean.",
+      "hypotheses": "The overlap condition accompanies a Gram identity for the candidate basis. The construction supplies orthonormal bases from the input data.",
+      "nonvacuity": "The order-three example exhibits different augmented arrays with a unique intersection for every pair of symbol fibers.",
+      "quantifiers": "The overlap identity is required for every vector of each constructed basis and every vector of the candidate extra basis.",
+      "scope_and_credit": "The review's definition of mutual unbiasedness specializes to the tensor-square ambient space of Theorem Six dot Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra basis must have the full ambient cardinality. It may consist of any vectors in the same coordinate space satisfying the two conditions.",
+      "clause": "unextendibility",
+      "conclusion": "The affirmative claim denies every such extension. A disproof supplies one valid input and one complete additional basis for that input.",
+      "definitions": "The candidate consists of a full orthonormal basis because its finite index has the same size as the ambient coordinate space.",
+      "dependencies": "The Gram identity gives an orthonormal family of full size, and the squared overlaps give the extension condition from the review.",
+      "hypotheses": "The condition on the extra basis uses the ordinary complex inner product and imposes mutual unbiasedness to each existing basis.",
+      "nonvacuity": "The appended order-three square yields a fourth basis for the three-basis family furnished by the first square and the two axes.",
+      "quantifiers": "For each valid input, the target negates existence of a family with one extra vector per product point and two universal Gram and overlap conditions.",
+      "scope_and_credit": "Problem Ten dot Nine is by McNulty and Weigert. The appendix example and the construction give the counterexample to its universal reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92cf117ff15d5256cae7790d84c3085bd57f12ee0488ad0192298379bf6b2b0d",
+  "repository": "lean4human/L4H-20261212-024154-890A-UnextendibilityOfBasesFromOrthogonalLatinSquares",
+  "reviewer_operation": "site-review-vAo6oaETug8m64Yz_lkfOkz8FinVMy7RDRpxZonSPE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Ten dot Nine points to Theorem Six dot Eleven. The clauses account for every input order and family, the Latin and orthogonality conditions, the common Hadamard normalization, the two extra arrays, the complete vector construction and the squared overlaps. The final quantifier prohibits a whole additional basis, as in the ordinary extendibility definition immediately before Definition Six dot Four. The order-three arrays from the appendix supply the counterexample to the affirmative universal reading.",
+  "source_digest": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2",
+  "target_id": "proposition"
+}
