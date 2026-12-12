@@ -24,6 +24,30 @@
           "value": "这道题考查拉丁方构造出的基族是否还能加入一组互无偏基。附录中的扩张展示了如何把拉丁方族的包含关系转化为同一个张量平方空间中的基族扩张。"
         }
       },
+      "review": {
+        "boundary_cases": "The order starts at two. Zero squares still provide both coordinate-array bases, and one square requires the Latin conditions with no distinct-pair test. Extension always means one full basis.",
+        "correspondence": {
+          "conclusion": "The target expresses the affirmative answer by denying existence of a further orthonormal basis of the tensor-square space that is mutually unbiased to every constructed basis.",
+          "correspondence": "Coordinates on pairs of finite indices represent the tensor product. The augmented arrays label the supports, the chosen Hadamard rows give coefficients, and a unit Gram matrix checks the candidate basis.",
+          "definitions": "On page three mutual unbiasedness specifies the reciprocal ambient dimension as the squared overlap. On page forty-seven extendibility means that one more full mutually unbiased basis can be adjoined.",
+          "hypotheses": "The frozen target quantifies over each nontrivial order, each family size, each family of mutually orthogonal Latin squares and a single shared normalized complex Hadamard matrix.",
+          "reviewer": "site-review-vAo6oaETug8m64Yz_lkfOkz8FinVMy7RDRpxZonSPE8",
+          "scope": "The construction uses any given orthogonal family of the stated order. The source asks ordinary basis unextendibility, and the additional basis ranges over the entire ambient space.",
+          "source_statement": "McNulty and Weigert's Problem Ten dot Nine on page seventy-eight asks whether the mutually unbiased bases from the Latin-square construction of Theorem Six dot Eleven are unextendible."
+        },
+        "dependencies": "All target notions are stated by finite bijections, complex sums, Gram identities and squared moduli. The source correspondence uses the mutual unbiasedness definition, the ordinary extendibility definition, the construction and the augmented arrays.",
+        "domains": "Orders and family sizes are natural numbers, arrays are indexed by pairs of symbols, and vectors have one complex coordinate per point. The disjoint sum indexes both coordinate arrays and all input squares.",
+        "evidence": {
+          "audit_sha256": "c9f17016624eb9083b36533ef84c1096adf39beda7c1f3823fbce4103b79425b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92cf117ff15d5256cae7790d84c3085bd57f12ee0488ad0192298379bf6b2b0d"
+        },
+        "nonvacuity": "A normalized Fourier matrix is available at each allowed order. The appendix explicitly exhibits two orthogonal Latin squares of order three, so selecting one yields a genuine input to the universal claim.",
+        "preparer": "site-publication-ad3b7e261b299857ae72537d4b20537c626dbc6c",
+        "reviewer": "site-review-vAo6oaETug8m64Yz_lkfOkz8FinVMy7RDRpxZonSPE8",
+        "source_sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2",
+        "target_digest": "c04f6c2e9b11614a477cc219d112d0fee6981253a4764b4e8ab8f37333686c6a"
+      },
       "source": {
         "authors": [
           "Daniel McNulty",
@@ -35,7 +59,7 @@
         "revision": "ad3b7e261b299857ae72537d4b20537c626dbc6c",
         "sha256": "c47f41adeb57d4215ce857beb8bbd7fae8ee2d144698a04ef8165726cf2c51e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c04f6c2e9b11614a477cc219d112d0fee6981253a4764b4e8ab8f37333686c6a"
     }
   }
